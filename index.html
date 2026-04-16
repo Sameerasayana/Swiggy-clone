@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        #home{
+            background-color: orangered;
+            height: 100vh;
+            position: relative;
+        }
+        img{
+           width: 200px;
+           height: 70px;
+           margin-left: 100px;
+           margin-top: 50px;
+        }
+        .maindiv{
+            display: flex;
+            justify-content: space-evenly;
+        }
+        .navbar{
+            display: flex;
+            gap: 100px;
+            margin-top: 80px;
+            justify-content:space-around;
+        }
+        .navbar a{
+          text-decoration: none; 
+          color: aliceblue; 
+          font-size: larger;
+          font-family: Arial, Helvetica, sans-serif;
+          font-weight: bold;
+        }
+        .box h1{
+            color:white ;
+            font-weight: bolder;
+            font-size: 40px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .box{
+            margin-left: 30px;
+            margin-top: 100px;
+            text-align: center;
+        }
+        .sidebox img{
+            margin-left: 0;
+            width: 280px;
+            height: 450px;
+            margin-top: -200px;
+        }
+        .rightsidebox{
+            position: absolute;
+            right: 0;
+            top: 100px;
+        }
+        .rightsidebox img{
+            height: 450px;
+            width: 250px;
+        }
+        .boxsub{
+            display: flex;
+            gap: 20px;
+            margin-left: 400px;
+        }
+        .boxsub input{
+         width: 350px;
+         height: 50px;
+         border: 2px solid white;
+         border-radius: 20px; 
+         padding-left: 40px;
+         font-family: Arial, Helvetica, sans-serif;  
+        }
+        .boxsub select{
+            width: 250px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 20px;
+            padding-left: 40px;
+            color: darkgray;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .square{
+            display: flex;
+            justify-content: space-evenly;
+            height: 400px;
+            width: 100%;
+            margin-top:-150px;
+            margin-left: 25px;
+            
+        }
+        .square1{
+          height: 300px;
+          width: 350px;
+          background-color: aliceblue;
+          border-radius: 30px;
+          position: relative;  
+        }
+        .square2{
+          height: 300px;
+          width: 350px;
+          background-color: aliceblue;
+          border-radius: 30px;
+          position: relative;    
+        }
+        .square3{
+          height: 300px;
+          width: 350px;
+          background-color: aliceblue;
+          border-radius: 30px;
+          position: relative;    
+        }
+        .square2 img{
+            position: absolute;
+            width:400px;
+            right: -25px;
+            height: 350px;
+            bottom: -25px;
+        }
+        .square1 img{
+            position: absolute;
+            width:400px;
+            height: 350px;
+            bottom: -25px;
+            right: -25px; 
+        }
+        .square3 img{
+           position: absolute;
+            width:400px;
+            height: 350px;
+            bottom: -25px;
+            right: -25px;   
+        }
+        #food{
+            height: 100%;
+            background-color:white;
+        }
+        .foodbox img{
+            width: 200px;
+            height: 150px;
+        }
+        .maindiv2 h2{
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 100px;
+            margin-bottom:-10px;
+        }
+        .bigbox{
+            display: flex;
+            width: 800px;
+            margin-left: 200px;
+            height: 400px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+        .bigbox img{
+            width: 200px;
+            height: 200px;
+        }
+        .bigbox h4{
+            margin-left: 150px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: rgb(92, 86, 86);
+        }
+        .bigbox a{
+            text-decoration: none;
+        }
+        .foodbox{
+            display: flex;
+            width: 900px;
+            height: 400px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+
+        }
+        .maindiv2{
+            margin-top: 100px;
+            margin-left: 200px;
+            width: 1000px;
+        }
+        .groceries{
+            margin-top: 100px;
+            margin-left: 100px;
+        }
+        .groceries h2{
+            margin-left: 200px;
+        }
+        .foodbox img{
+            margin-top: 10  0px;
+        }
+        .dinebox{
+            width: 100%;
+            height: 600px;
+            background-color:white;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            overflow-x: auto;
+            overflow-y: hidden;
+            gap: 20px;
+            margin-left: 10px;
+            margin-top: 50px;
+            padding: 50px;
+            scrollbar-width: none;
+        }
+        .dinebox>div{
+            min-width: 400px;
+            height: 450px;
+            border-radius: 20px;
+        }
+        .subdinebox{
+          background-color:aliceblue ;
+          position: relative;
+          border: 1px solid gainsboro;
+          box-shadow: 5px 5px 10px;
+        }
+        .subdinebox1{
+         background-color: aliceblue;
+         position: relative;
+        }
+        .subdinebox2{
+         background-color: rgb(244, 246, 250);
+         position: relative;
+        }
+        .subdinebox3{
+         background-color: rgb(247, 245, 249);
+         position: relative;
+        }
+        .subdinebox4{
+         background-color: rgb(248, 245, 243);
+         position: relative;
+        }
+        .subdinebox5{
+         background-color: rgb(239, 241, 237);
+         position: relative;
+        }
+        .dineout{
+            margin-left: 200px;
+            margin-top: 150px;
+        }
+        .subdinebox img{
+            width: 400px;
+            height: 200px;
+            margin-top: 0;
+            margin-left: 0;
+            border-radius: 20px;
+        }
+        .subdinebox h3{
+            position: absolute;
+            top: 150px;
+            left: 20px;
+            color: aliceblue;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .subdinebox>.res{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: darkgray;
+        }
+        .subdinebox button{
+            width: 350px;
+            margin-left: 20px;
+            height: 50px;
+            position: absolute;
+            bottom: 20px;
+            color: aliceblue;
+            background-color: rgb(34, 183, 133);
+            border: 2px solid rgb(68, 188, 68);
+            border-radius: 20px;
+        }
+        .subdinebox:hover{
+            transform: scale(1.1);
+            transition: 2s;
+        }
+        .subdinebox1:hover{
+            transform: scale(1.1);
+            transition: 2s;
+        }
+        .subdinebox2:hover{
+            transform: scale(1.1);
+            transition: 2s;
+        }
+        .subdinebox3:hover{
+            transform: scale(1.1);
+            transition: 2s;
+        }
+        .subdinebox4:hover{
+            transform: scale(1.1);
+            transition: 2s;
+        }
+        .subdinebox5:hover{
+            transform: scale(1.1);
+            transition: 2s;
+        }
+        .subdinebox1 img{
+            width: 400px;
+            height: 210px;
+            margin-left: 0;
+            margin-top: 0;
+            border-radius: 20px;
+        }
+        .subdinebox1 h3{
+         position: absolute;
+         top: 150px;
+         left: 20px;
+         color: aliceblue;
+         font-family: Arial, Helvetica, sans-serif;
+        }
+        .subdinebox1>.res1{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: darkgray;
+        }
+        .subdinebox1 button{
+            width: 350px;
+            margin-left: 20px;
+            height: 50px;
+            position: absolute;
+            bottom: 20px;
+            color: aliceblue;
+            background-color: rgb(34, 183, 133);
+            border: 2px solid rgb(68, 188, 68);
+            border-radius: 20px;
+        }
+        #last{
+            height: 100vh;
+            background-color: rgb(219, 223, 223);
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 60px 0;
+        }
+        .footercontainer{
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .footersection{
+            width: 22%;
+            min-width:200px;
+            margin-bottom: 20px;
+            margin-top: 100px;
+        }
+        .footersection h3{
+            font-size: 20px;
+            margin-bottom: 20px;
+            color:black ;
+        }
+        .footersection a{
+            display: block;
+            color: rgb(116, 115, 115);
+            text-decoration: none;
+            margin: 6px 0;
+            font-size: 16px;
+        }
+        .footersection a:hover{
+            color: orangered;
+        }
+        .footerbottom{
+            text-align: center;
+            padding-top: 20px;
+            font-size: 15px;
+            color: rgb(116, 115, 115);
+            border-top: 2px solid rgb(230, 230, 230);
+        }
+        hr{
+            margin-top: 100px;
+        }
+        .lastpart{
+            max-width: 1200px;
+            margin-top: 200px;
+            display: flex;
+            justify-content: space-around;
+            margin-left: 200px;
+        }
+        .lastpart button{
+            background-color: black;
+            color: azure;
+            width: 200px;
+            border-radius: 20px;
+            height: 80px;
+        }
+         .subdinebox2 img{
+            width: 400px;
+            height: 210px;
+            margin-left: 0;
+            margin-top: 0;
+            border-radius: 20px;
+        }
+        .subdinebox2 h3{
+         position: absolute;
+         top: 150px;
+         left: 20px;
+         color: aliceblue;
+         font-family: Arial, Helvetica, sans-serif;
+        }
+        .subdinebox2>.res2{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: darkgray;
+        }
+        .subdinebox2 button{
+            width: 350px;
+            margin-left: 20px;
+            height: 50px;
+            position: absolute;
+            bottom: 20px;
+            color: aliceblue;
+            background-color: rgb(34, 183, 133);
+            border: 2px solid rgb(68, 188, 68);
+            border-radius: 20px;
+        }
+        .subdinebox3 img{
+            width: 400px;
+            height: 210px;
+            margin-left: 0;
+            margin-top: 0;
+            border-radius: 20px;
+        }
+        .subdinebox3 h3{
+         position: absolute;
+         top: 150px;
+         left: 20px;
+         color: aliceblue;
+         font-family: Arial, Helvetica, sans-serif;
+        }
+        .subdinebox3>.res3{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: darkgray;
+        }
+        .subdinebox3 button{
+            width: 350px;
+            margin-left: 20px;
+            height: 50px;
+            position: absolute;
+            bottom: 20px;
+            color: aliceblue;
+            background-color: rgb(34, 183, 133);
+            border: 2px solid rgb(68, 188, 68);
+            border-radius: 20px;
+        }
+         .subdinebox4 img{
+            width: 400px;
+            height: 210px;
+            margin-left: 0;
+            margin-top: 0;
+            border-radius: 20px;
+        }
+        .subdinebox4 h3{
+         position: absolute;
+         top: 150px;
+         left: 20px;
+         color: aliceblue;
+         font-family: Arial, Helvetica, sans-serif;
+        }
+        .subdinebox4>.res4{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: darkgray;
+        }
+        .subdinebox4 button{
+            width: 350px;
+            margin-left: 20px;
+            height: 50px;
+            position: absolute;
+            bottom: 20px;
+            color: aliceblue;
+            background-color: rgb(34, 183, 133);
+            border: 2px solid rgb(68, 188, 68);
+            border-radius: 20px;
+        }
+        .subdinebox5 img{
+            width: 400px;
+            height: 200px;
+            margin-top: 0;
+            margin-left: 0;
+            border-radius: 20px;
+        }
+        .subdinebox5 h3{
+            position: absolute;
+            top: 150px;
+            left: 20px;
+            color: aliceblue;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .subdinebox5>.res5{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            color: darkgray;
+        }
+        .subdinebox5 button{
+            width: 350px;
+            margin-left: 20px;
+            height: 50px;
+            position: absolute;
+            bottom: 20px;
+            color: aliceblue;
+            background-color: rgb(34, 183, 133);
+            border: 2px solid rgb(68, 188, 68);
+            border-radius: 20px;
+        }
+
+        
+        
+
+        
+    </style>
+</head>
+<body>
+   <section id="home">
+    <div class="maindiv">
+    <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/static-assets/images/swiggy_logo_white.png">
+     <div class="navbar">
+     <a href="#swiggycorporate">Swiggy Corporate</a>
+     <a href="#partnerwithus">Partner with us</a>
+    <button style="background-color: orangered; border: 2px solid white; border-radius: 10px; padding: 10px;"> <a href="#gettheapp">Get the App ↗</a></button>
+    <button style="background-color: black; border-radius: 10px; padding: 10px;"><a href="#signin">Sign in</a></button>
+</div>
+</div> 
+<div class="box">
+    <h1>Order food & groceries.Discover  <br>
+    best restaurants. Swiggy it!</h1>
+    <div class="boxsub">
+        <select name="" id="">
+    <option value="selected disabled"><img src="locationlogo.webp" alt="loading">Enter your delivery location</option>
+    <option value="">Enter your current location</option>
+        </select>
+    <input type="text" placeholder="Search for restaurants,items or more   🔍">
+    </div>
+</div>
+<div class="sidebox">
+    <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Veggies_new.png" alt="left_img">
+</div>
+<div class="rightsidebox">
+    <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Sushi_replace.png" alt="right_img">
+</div>
+<div class="square">
+    <div class="square1">
+        <a href="">
+       <img class="sc-eeDRCY duCsUr" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/MERCHANDISING_BANNERS/IMAGES/MERCH/2024/7/23/ec86a309-9b06-48e2-9adc-35753f06bc0a_Food3BU.png" alt="Food"></a>
+    </div>
+    <div class="square2">
+        <a href=""><img class="sc-eeDRCY duCsUr" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/MERCHANDISING_BANNERS/IMAGES/MERCH/2024/7/23/b5c57bbf-df54-4dad-95d1-62e3a7a8424d_IM3BU.png" alt="IM"></a>
+    </div>
+    <div class="square3">
+        <a href="">
+            <img class="sc-eeDRCY duCsUr" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/MERCHANDISING_BANNERS/IMAGES/MERCH/2024/7/23/b6d9b7ab-91c7-4f72-9bf2-fcd4ceec3537_DO3BU.png" alt="DO">
+        </a>
+    </div>
+</div>
+
+   </section> 
+   <section id="food">
+   <div class="maindiv2">
+    <h2>Order our best food options</h2>
+    <div class="foodbox">
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Pottichur.png"></a>
+    <a href=""> <img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Shawarma.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Biryani.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Parotta.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Pizza.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Burger.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Rolls.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Paratha.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Rolls.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Dosa.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Cake.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Momo.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Noodles.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Salad.png"></a>
+    <a href=""><img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Juice.png"></a>
+    </div>
+   </div>
+    <div class="groceries">
+        <h2>Shop groceries on Instamart</h2>
+        <div class="bigbox">
+        <div class="box1">
+            <a href="">
+        <img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/43e3c412-4ca9-4894-82ba-24b69da80aa6_06c0d2a9-804c-4bf1-8725-7ebd234e144a">
+         <h4>fresh groceries</h4>
+            </a>
+        </div>
+        <div class="box2">
+            <a href="">
+        <img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/a1493d81-f21e-415f-9875-f78383590fc2_9f3f0f68-4fbe-40f6-8f5d-5472a03469bd">
+        <h4>Fresh Fruits</h4>
+            </a>
+    </div>
+    <div class="box3">
+        <a href="">
+    <img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/6dea6676-ce07-45e6-b60c-a099c01c5462_6d33297a-5828-48ff-aa2a-c052ae97669e">
+    <h4>Dairy,Bread and Eggs</h4>
+        </a>
+</div>
+    <div class="box4">
+        <a href="">
+    <img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/097900ca-5d2d-4bb0-8e54-aede1e58dfd8_eab3796c-ac17-48fd-bfc7-6356c6f89783">
+    <h4>Rice,Atta and Dals</h4>
+        </a>
+</div>
+<div class="box5">
+    <a href="">
+<img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/64714677-e6b6-41c1-b533-6644d43e55f7_76ef86af-0483-41a5-8387-37901bf4ca6a">
+<h4>Masalas and Dry Fruits</h4>
+    </a>
+</div>
+<div class="box6">
+    <a href="">
+<img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2025/5/14/8e48ee13-3b51-49ea-b765-5cf3e7a97c04_695caa8a-c2f6-4a1a-9672-53213fea21aa">
+<h4>Oils and Ghees</h4>
+    </a>
+</div>
+<div class="box7">
+    <a href="">
+    <img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/73e018a7-d342-475e-aaca-ec5cd3d0c59f_228ff3d4-ff21-44db-9768-7a369c65ce6a">
+    <h4>Munchies</h4>
+</a>
+</div>
+<div class="box8">
+    <a href="">
+    <img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/83a9b71b-1db7-4cbe-a9f7-ead650d26326_3afbe8c8-f5c8-4dd7-8357-f5711f80646b">
+    <h4>Sweet Tooth</h4>
+</a>
+</div>
+<div class="box9">
+    <a href="">
+    <img class="sc-eeDRCY nODVy sc-gweoQa epodGz" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/6/37d399b1-52d2-47ef-bdd8-8951e51819fc_0361a93d-e864-49be-a57d-46c958eb7b56">
+    </a>
+    <h4>Cold Drinks and Juices</h4>
+</div>
+        </div>
+    </div>
+    <div class="dineout">
+        <h2>Discover best restaurants on Dineout</h2>
+        <div class="dinebox">
+            <div class="subdinebox">
+                <a href="">
+                <img src="abaad.webp" alt="loading">
+                <h3>Rendezvous by ABAD</h3>
+                </a>
+                <div class="res">
+                <h5>Continental . Multi Cuisine</h5>
+                <h5>Rs1200 for two</h5>
+                    <h5>Fort Kochi,Kochi</h5>
+                    <h5>5.7 km</h5>
+                </div>
+                <button>Upto 10% off with bank offers</button>
+            </div>
+            <div class="subdinebox1">
+                <a href="">
+                <img src="rasanai.webp" alt="loading">
+                <h3>Rasanai</h3>
+                </a>
+                <div class="res1">
+                    <h5>South Indian . Kerala</h5>
+                    <h5>1200 for two</h5>
+                    <h5>Aditya Tower,Panampilly Nagar,kochi</h5>
+                    <h5>5.7 km</h5>
+                </div>
+                <button>upto 10% off with bank offers</button>
+            </div>
+            <div class="subdinebox2">
+              <a href="">
+                <img src="littlesoi.webp" alt="loading">
+                <h3>Little Soi</h3>
+              </a> 
+              <div class="res2">
+              <h5>Asian . Japanese</h5>
+              <h5>1000 for two</h5>
+              <h5>Panampilly Nagar, Kochi</h5>
+              <h5>5.7 km</h5>
+              </div>
+              <button>upto 10% off with bank offers</button>
+            </div>
+            <div class="subdinebox3">
+                <a href="">
+                    <img src="springs.webp" alt="loading">
+                    <h3>The Springs-The Avenue</h3>
+                </a>
+                <div class="res3">
+                    <h5>Asian . Desserts</h5>
+                    <h5>2000 for two</h5>
+                    <h5>MG Road,Kochi</h5>
+                </div>
+                <button>Flat 10% off on pre-booking</button>
+            </div>
+            <div class="subdinebox4">
+                <a href="">
+                    <img src="pandhal.webp" alt="loading">
+                    <h3>Pandhal Cafe & Deli</h3>
+                </a>
+                <div class="res4">
+                    <h5>Continental . Italian</h5>
+                    <h5>2400 for two</h5>
+                    <h5>Ernakulam,Kochi</h5>
+                    <h5>5.7km</h5>
+                </div>
+                <button>Flat 10% off on all prebooking</button>
+            </div>
+            <div class="subdinebox5">
+                <a href="">
+                    <img src="malabar-cafe.jpg" alt="loading">
+                    <h3>Malabar Cafe</h3>
+                </a>
+                <div class="res5">
+                    <h5>North Indian . South Indian/h5>
+                        <h5>2500 for two</h5>
+                        <h5>Ernakulam, Kochi</h5>
+                        <h5>10.6 km</h5>
+                </div>
+                <button>Flat 15% on pre-booking</button>
+            </div>
+        </div>
+    </div>
+    </section>
+     <section id="last">
+        <footer>
+           <div class="footercontainer">
+            <div class="footersection">
+              <h3>Company</h3>
+              <a href="#aboutus">About Us</a>
+              <a href="#swiggycorporate">Swiggy Corporate</a>
+              <a href="#careers">Careers</a>
+              <a href="#team">Team</a>
+           </div>
+           <div class="footersection">
+            <h3>Contact Us</h3>
+            <a href="#helpandsupport">Help And Support</a>
+            <a href="#">Partner With Us</a>
+            <a href="#">Ride With Us</a>
+           </div>
+           <div class="footersection">
+            <h3>Legal</h3>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Refund & Cancellations</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+           </div>
+           </div>
+           <div class="footerbottom">
+            <p>2025 Swiggy Limited</p>
+           </div> <br>
+           <hr>
+           <div class="lastpart">
+            <h2>For better experience,download the Swiggy app now</h2>
+            <button>download <span style="font-size: 20px;">on the App store</span></button>
+            <button>Get it on <span style="font-size: 20px;">Google Play</span></button>
+           </div>
+        </footer>
+     </section>
+</body>
+</html>
